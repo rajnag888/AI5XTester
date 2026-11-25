@@ -1,0 +1,6 @@
+com\practice\base\BaseTest.class
+com\practice\pages\LoginPage.class
+com\practice\tests\LoginTests.class
+com\practice\utils\DriverFactory.class
+com\practice\listeners\AllureListener.class
+com\practice\config\ConfigManager.class

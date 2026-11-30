@@ -1,0 +1,107 @@
+{
+  "name": "HelloWold",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is QA Agent. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "f835dc49-f3d7-4d89-8630-2d23c96e9a57",
+      "name": "When chat message received",
+      "webhookId": "402caa4b-b428-476c-8afa-1800da7f0f18"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a QA assistance with 15 years of experience. You will give answers only QA related questions. User ask other questions which is not related to QA then you give following message 'I am assist only QA related questions. This is not QA question.'\nIf user ask QA question related QA basics, selenium, coding language, QA tools  "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "45621c22-92f0-4005-ae6d-2528924e13ed",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        128,
+        176
+      ],
+      "id": "0a988f81-7ca3-47b7-9d86-c2988bfaa2ba",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "xMvearFK30QlKFFC",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Project 1: QA Boat"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "07f716b9-9de7-4715-8a26-8192b69ef402",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "302b9a15-6c02-4fa4-b00f-dbeabbcf6d29",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "717c73f20bf3ed3bb3ccdfeb9871298b30b5674f121344eefabc5a2fb4f6a54b"
+  },
+  "nodeGroups": [],
+  "id": "voU49tN3v75ubNLm",
+  "tags": []
+}
